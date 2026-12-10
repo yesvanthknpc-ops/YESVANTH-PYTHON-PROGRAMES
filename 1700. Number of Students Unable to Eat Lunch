@@ -1,0 +1,14 @@
+class Solution:
+    def countStudents(self, students: list[int], sandwiches: list[int]) -> int:
+        count = 0
+
+        while len(students) > 0 and count < len(students):
+            if students[0] == sandwiches[0]:
+                students = students[1:]
+                sandwiches = sandwiches[1:]
+                count = 0
+            else:
+                students = students[1:] + [students[0]]
+                count = count + 1
+
+        return len(students)
