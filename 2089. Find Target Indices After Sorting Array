@@ -1,0 +1,16 @@
+lass Solution:
+    def targetIndices(self, nums: list[int], target: int) -> list[int]:
+        less = 0
+        equal = 0
+
+        for n in nums:
+            if n < target:
+                less = less + 1
+            elif n == target:
+                equal = equal + 1
+
+        res = [0] * equal
+        for i in range(equal):
+            res[i] = less + i
+
+        return res
