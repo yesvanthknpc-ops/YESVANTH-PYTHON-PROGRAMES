@@ -1,0 +1,13 @@
+lass Solution:
+    def kidsWithCandies(self, candies: list[int], extraCandies: int) -> list[bool]:
+        max_c = candies[0]
+        for c in candies:
+            if c > max_c:
+                max_c = c
+
+        res = [False] * len(candies)
+        for i in range(len(candies)):
+            if candies[i] + extraCandies >= max_c:
+                res[i] = True
+
+        return res
