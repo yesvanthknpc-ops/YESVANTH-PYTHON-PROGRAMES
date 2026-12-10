@@ -1,0 +1,20 @@
+class Solution:
+    def sortedSquares(self, nums: list[int]) -> list[int]:
+    less = 0
+        equal = 0
+
+        for n in nums:
+            if n < target:
+                less = less + 1
+            elif n == target:
+                equal = equal + 1
+
+        res = [0] * equal
+        for i in range(equal):
+            res[i] = less + i
+
+        return res
+                if sq[i] > sq[j]:
+                    sq[i], sq[j] = sq[j], sq[i]
+
+        return sq
